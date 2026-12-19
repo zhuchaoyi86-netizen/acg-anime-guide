@@ -225,3 +225,5 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ### 发布渠道
 
 主分支更新会触发 GitHub Pages。Gitee 和腾讯云 COS 为可选渠道。配置对应工作流所需的凭据并核对目标仓库或存储桶后，分别在 Actions 仓库变量中把 `ENABLE_GITEE` 或 `ENABLE_TENCENT_COS` 设为 `true` 才会运行相应任务。请勿将凭据写入源码。
+
+EdgeOne Pages 也为可选渠道。核对工作流中的站点名并配置部署凭据后，将仓库变量 `ENABLE_EDGEONE` 设为 `true`。备用同步不会强制覆盖分叉的 Gitee 分支，也不会自动删除 COS 上的旧文件。

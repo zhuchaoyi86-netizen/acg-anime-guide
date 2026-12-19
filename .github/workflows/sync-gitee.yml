@@ -31,4 +31,4 @@ jobs:
           GITEE_REPO: ${{ secrets.GITEE_REPO }}
         run: |
           git remote add gitee "git@gitee.com:${GITEE_USERNAME}/${GITEE_REPO}.git"
-          git push gitee HEAD:main --force
+          git push gitee HEAD:main
