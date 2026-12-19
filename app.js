@@ -1065,7 +1065,25 @@ const characterSourceFilter = document.querySelector("#characterSourceFilter");
 const matchCount = document.querySelector("#matchCount");
 const savedCount = document.querySelector("#savedCount");
 
-let saved = JSON.parse(localStorage.getItem(savedKey) || "[]");
+function readSaved() {
+  try {
+    const value = JSON.parse(localStorage.getItem(savedKey) || "[]");
+    return Array.isArray(value) ? value : [];
+  } catch {
+    return [];
+  }
+}
+
+let saved = readSaved();
+
+function persistSaved() {
+  try {
+    localStorage.setItem(savedKey, JSON.stringify(saved));
+  } catch {
+    const notice = document.querySelector("#storageNotice");
+    if (notice) notice.hidden = false;
+  }
+}
 let activeDetailId = "";
 let activeCategoryView = "hot";
 let activeCategoryKey = "";
@@ -1981,7 +1999,7 @@ function openDetail(id) {
 
 function toggleSaved(id) {
   saved = saved.includes(id) ? saved.filter((item) => item !== id) : [...saved, id];
-  localStorage.setItem(savedKey, JSON.stringify(saved));
+  persistSaved();
   renderAnime();
   renderSaved();
 }
@@ -2240,7 +2258,7 @@ document.querySelector("#clearSaved").addEventListener("click", () => {
   const confirmed = window.confirm("确定要清空全部收藏吗？这个操作会移除当前保存的收藏列表。");
   if (!confirmed) return;
   saved = [];
-  localStorage.setItem(savedKey, JSON.stringify(saved));
+  persistSaved();
   renderAnime();
   renderSaved();
 });

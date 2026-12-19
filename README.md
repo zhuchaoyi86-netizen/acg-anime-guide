@@ -23,10 +23,10 @@
 
 这个仓库现在附带了三套发布模板：
 
-- [/.github/workflows/sync-gitee.yml](/Users/xinxinhuashe/Documents/二次元动漫检索推荐网页/.github/workflows/sync-gitee.yml)
-- [/.github/workflows/deploy-tencent-cos.yml](/Users/xinxinhuashe/Documents/二次元动漫检索推荐网页/.github/workflows/deploy-tencent-cos.yml)
-- [/.github/workflows/deploy-edgeone-pages.yml](/Users/xinxinhuashe/Documents/二次元动漫检索推荐网页/.github/workflows/deploy-edgeone-pages.yml)
-- [/docs/tencent-cos-deploy.md](/Users/xinxinhuashe/Documents/二次元动漫检索推荐网页/docs/tencent-cos-deploy.md)
+- [/.github/workflows/sync-gitee.yml](./.github/workflows/sync-gitee.yml)
+- [/.github/workflows/deploy-tencent-cos.yml](./.github/workflows/deploy-tencent-cos.yml)
+- [/.github/workflows/deploy-edgeone-pages.yml](./.github/workflows/deploy-edgeone-pages.yml)
+- [/docs/tencent-cos-deploy.md](./docs/tencent-cos-deploy.md)
 
 你只需要把上面这个链接发给别人，对方直接在浏览器打开就能用。
 
@@ -119,10 +119,10 @@
 
 如果你只是想继续维护这个站，最常见的更新文件是：
 
-- [index.html](/Users/xinxinhuashe/Documents/二次元动漫检索推荐网页/index.html)
-- [styles.css](/Users/xinxinhuashe/Documents/二次元动漫检索推荐网页/styles.css)
-- [app.js](/Users/xinxinhuashe/Documents/二次元动漫检索推荐网页/app.js)
-- [anime-dataset.js](/Users/xinxinhuashe/Documents/二次元动漫检索推荐网页/anime-dataset.js)
+- [index.html](./index.html)
+- [styles.css](./styles.css)
+- [app.js](./app.js)
+- [anime-dataset.js](./anime-dataset.js)
 
 ### 更新流程
 
@@ -175,11 +175,11 @@ git push
 
 当前大作品库文件：
 
-- [anime-dataset.js](/Users/xinxinhuashe/Documents/二次元动漫检索推荐网页/anime-dataset.js)
+- [anime-dataset.js](./anime-dataset.js)
 
 生成脚本：
 
-- [scripts/fetch-anime-dataset.mjs](/Users/xinxinhuashe/Documents/二次元动漫检索推荐网页/scripts/fetch-anime-dataset.mjs)
+- [scripts/fetch-anime-dataset.mjs](./scripts/fetch-anime-dataset.mjs)
 
 如果后续你还想继续扩容，可以重新生成作品库，然后把新数据一起发布。
 
@@ -209,8 +209,15 @@ git push
 - `scripts/build-static-site.mjs`：生成发布目录 `dist/`
 - `edgeone.json`：EdgeOne Pages 构建配置
 
-## 仓库说明
 
-如果你决定继续作为个人站维护，建议把 GitHub 仓库设成私有仓库，只保留网站对外访问。
+## 本地构建与检查
 
-这样别人仍然可以通过公开网址使用网站，但看不到你的源码仓库。
+使用 Node.js 20 或以上版本，在根目录执行以下命令。构建会重新生成 dist，请将改动保存在源文件中。
+
+```bash
+node --check app.js
+node scripts/build-static-site.mjs
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
+访问 [本地站点](http://127.0.0.1:8000)，搜索作品并切换筛选条件。收藏保存在当前浏览器，禁用存储时仅在当前页面有效。平台链接提供检索入口，实际可观看范围以平台为准。
