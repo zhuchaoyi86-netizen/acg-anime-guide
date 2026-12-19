@@ -8,7 +8,7 @@ on:
 
 jobs:
   sync:
-    if: ${{ secrets.GITEE_REPO != '' && secrets.GITEE_USERNAME != '' && secrets.GITEE_SSH_KEY != '' }}
+    if: vars.ENABLE_GITEE == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
