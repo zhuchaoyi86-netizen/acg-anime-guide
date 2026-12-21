@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f6f8fb" />
     <title>acgnavi | 动漫追番资料站</title>
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-    <link rel="stylesheet" href="styles.css?v=20260527a" />
+    <link rel="stylesheet" href="styles.css?v=20261226" />
   </head>
   <body>
     <p id="storageNotice" role="status" hidden>浏览器无法保存收藏，本次改动仅在当前页面有效。</p>
@@ -20,7 +20,7 @@
       <div>
         <p class="eyebrow">acgnavi anime / comic / game navigator</p>
         <h1 lang="ja">acgnavi アニメ速覧ガイド</h1>
-        <p class="header-note">3000+ 作品库 / 国内平台入口 / 默认无需翻墙即可使用</p>
+        <p class="header-note">作品检索、观看入口与个人收藏</p>
       </div>
       <div class="header-actions">
         <button class="icon-button" id="randomPick" title="随机推荐" aria-label="随机推荐">
@@ -101,11 +101,11 @@
           </select>
           <select id="yearFilter" aria-label="作品年代筛选">
             <option value="all">全部年代</option>
-            <option value="2020s">2020 年后</option>
+            <option value="2020s">2020 年起</option>
             <option value="2010s">2010 年代</option>
             <option value="2000s">2000 年代</option>
             <option value="1990s">1990 年代</option>
-            <option value="classic">1999 年前</option>
+            <option value="classic">1990 年前</option>
           </select>
           <select id="sourceFilter" aria-label="作品来源筛选">
             <option value="all">全部来源</option>
@@ -158,6 +158,7 @@
             </div>
             <button class="text-button" id="resetFilters">重置</button>
           </div>
+          <div class="decade-panel"><div><b>年代分布</b><span id="decadeNote"></span></div><div id="decades" role="group" aria-label="按首播年代筛选"></div></div>
           <div class="anime-grid" id="animeGrid"></div>
           <nav class="pagination" id="pagination" aria-label="作品分页"></nav>
         </section>
@@ -294,6 +295,6 @@
     </dialog>
 
     <script defer src="assets/lucide.min.js"></script>
-    <script defer src="app.js?v=20261219a"></script>
+    <script defer src="app.js?v=20261226"></script>
   </body>
 </html>

@@ -1592,3 +1592,20 @@ svg {
     grid-row: auto;
   }
 }
+
+.decade-panel{padding:15px 18px;margin:16px 0 22px;background:#f6f8ff;color:#19283a;border:1px solid #dce5f4;border-radius:18px}
+.decade-panel>div{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.decade-panel b{font-size:14px;white-space:nowrap}
+#decadeNote{font-size:12px;text-align:right;color:#526077}
+#decades{margin-top:10px}
+#decades button{flex:1;min-width:0;border:0;padding:8px;background:transparent;color:#364363;font:500 13px system-ui;border-radius:10px;cursor:pointer;touch-action:manipulation}
+#decades button:is(:hover,[aria-pressed=true]){background:#e3eaff;color:#26389a}
+#decades i,#decades i:before{display:block;height:6px;border-radius:5px}
+#decades i{background:#dfe4f0;margin:7px 0}
+#decades i:before{content:'';transform:scaleX(var(--scale));transform-origin:left;transition:transform .4s;background:#4876d9}
+#decades strong{font-size:17px;font-variant-numeric:tabular-nums}
+#decades button[aria-pressed=true] i:before{background:#b83260}
+#decades button:focus-visible{outline:2px solid #334db6}
+.anime-bg *,.app-header:before{animation-iteration-count:1!important;animation-duration:4s!important}
+@media(max-width:720px){.decade-panel{padding:12px 8px}#decades{gap:3px}#decades button{font-size:10px;padding:7px 1px}#decades strong{font-size:14px}#decadeNote{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.anime-bg *,.app-header:before{animation:none!important}#decades i:before{transition:none}}

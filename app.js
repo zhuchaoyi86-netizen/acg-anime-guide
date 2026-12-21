@@ -1463,7 +1463,7 @@ function matchesYearFilter(item, yearFilterValue) {
   if (yearFilterValue === "2010s") return year >= 2010 && year <= 2019;
   if (yearFilterValue === "2000s") return year >= 2000 && year <= 2009;
   if (yearFilterValue === "1990s") return year >= 1990 && year <= 1999;
-  if (yearFilterValue === "classic") return year < 2000;
+  if (yearFilterValue === "classic") return year < 1990;
   return true;
 }
 
@@ -1680,7 +1680,31 @@ function getFilteredAnime() {
   return filterAnimeList();
 }
 
+function drawDecades(){
+  const groups=[["classic","1990 前"],["1990s","1990–99"],["2000s","2000–09"],["2010s","2010–19"],["2020s","2020 起"]]
+  const all=filterAnimeList({year:"all"})
+  const nums=groups.map(([key])=>all.filter(item=>matchesYearFilter(item,key)).length)
+  const unknown=all.length-nums.reduce((a,b)=>a+b,0)
+  document.querySelector("#decadeNote").textContent="再点一次取消年代筛选"+(unknown?" · 年份不详 "+unknown+" 部":"")
+  const root=document.querySelector("#decades")
+  groups.forEach(([key,title],i)=>{
+    let b=root.children[i]
+    if(!b){
+      b=document.createElement("button")
+      b.innerHTML=`<strong></strong><i></i>${title}`
+      b.onclick=()=>{
+        yearFilter.value=yearFilter.value===key?"all":key
+        yearFilter.dispatchEvent(new Event("change"))
+      }
+      root.append(b)
+    }
+    b.setAttribute("aria-pressed",yearFilter.value===key)
+    b.querySelector("strong").textContent=nums[i].toLocaleString("zh-CN")
+    b.style.setProperty("--scale",nums[i]/Math.max(1,...nums))
+  })
+}
 function renderAnime() {
+  drawDecades();
   const items = getFilteredAnime();
   const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
   currentPage = Math.min(currentPage, totalPages);
